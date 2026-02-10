@@ -1,0 +1,541 @@
+/* ================================
+   CSS Custom Properties (Variables)
+   ================================ */
+:root {
+    /* Color Palette */
+    --color-primary: #FF6B6B;
+    --color-secondary: #4ECDC4;
+    --color-accent: #FFE66D;
+    --color-dark: #1A1A2E;
+    --color-light: #F8F9FA;
+    --color-purple: #9B59B6;
+    --color-blue: #3498DB;
+    
+    /* Typography */
+    --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, 'Times New Roman', serif;
+    
+    /* Spacing */
+    --spacing-unit: 1rem;
+    --spacing-xs: calc(var(--spacing-unit) * 0.5);
+    --spacing-sm: calc(var(--spacing-unit) * 1);
+    --spacing-md: calc(var(--spacing-unit) * 2);
+    --spacing-lg: calc(var(--spacing-unit) * 4);
+    --spacing-xl: calc(var(--spacing-unit) * 6);
+    
+    /* Border Radius */
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 2rem;
+    --radius-organic: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================
+   Reset & Base Styles
+   ================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: clamp(14px, 2vw, 18px);
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--color-light);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Grain texture overlay */
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.03;
+    z-index: 1000;
+    background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+}
+
+/* ================================
+   Header Styles
+   ================================ */
+.site-header {
+    padding: var(--spacing-md) var(--spacing-sm);
+    text-align: center;
+    position: relative;
+}
+
+.logo-container {
+    display: inline-block;
+    position: relative;
+}
+
+.logo {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+    transform: rotate(-2deg);
+    display: inline-block;
+}
+
+.logo-ai {
+    color: var(--color-accent);
+    text-shadow: 4px 4px 0 var(--color-primary);
+    font-style: italic;
+}
+
+.logo-sloppy {
+    color: var(--color-light);
+    text-shadow: -3px 3px 0 var(--color-secondary);
+    position: relative;
+    display: inline-block;
+    animation: wobble 3s ease-in-out infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    25% { transform: rotate(2deg) translateY(-2px); }
+    75% { transform: rotate(-2deg) translateY(2px); }
+}
+
+.tagline {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+    transform: rotate(1deg);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================
+   Main Content
+   ================================ */
+.main-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-sm);
+}
+
+/* ================================
+   Hero Section
+   ================================ */
+.hero-section {
+    position: relative;
+    min-height: 60vh;
+    display: grid;
+    place-items: center;
+    margin-bottom: var(--spacing-lg);
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+}
+
+.floating-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.shape {
+    position: absolute;
+    border-radius: var(--radius-organic);
+    opacity: 0.15;
+    animation: float 20s infinite ease-in-out;
+}
+
+.shape-1 {
+    width: clamp(150px, 25vw, 400px);
+    height: clamp(150px, 25vw, 400px);
+    background: var(--color-primary);
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: clamp(200px, 30vw, 500px);
+    height: clamp(200px, 30vw, 500px);
+    background: var(--color-secondary);
+    top: 50%;
+    right: 10%;
+    animation-delay: 5s;
+}
+
+.shape-3 {
+    width: clamp(100px, 20vw, 300px);
+    height: clamp(100px, 20vw, 300px);
+    background: var(--color-accent);
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 10s;
+}
+
+.shape-4 {
+    width: clamp(180px, 28vw, 450px);
+    height: clamp(180px, 28vw, 450px);
+    background: var(--color-purple);
+    top: 30%;
+    left: 50%;
+    animation-delay: 15s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translate(30px, -30px) rotate(5deg) scale(1.1);
+    }
+    50% {
+        transform: translate(-20px, 20px) rotate(-5deg) scale(0.9);
+    }
+    75% {
+        transform: translate(40px, 10px) rotate(3deg) scale(1.05);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: var(--radius-md);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-1deg);
+}
+
+.hero-title {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+}
+
+.highlight {
+    color: var(--color-accent);
+    position: relative;
+    display: inline-block;
+    font-style: italic;
+    transform: rotate(2deg);
+}
+
+.highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: var(--color-primary);
+    opacity: 0.4;
+    transform: skewY(-2deg);
+    z-index: -1;
+}
+
+.hero-description {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.95;
+}
+
+/* ================================
+   Features Section
+   ================================ */
+.features-section {
+    margin-bottom: var(--spacing-lg);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: var(--spacing-md);
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-card:hover::before {
+    opacity: 1;
+}
+
+.card-1 { transform: rotate(-1deg); }
+.card-2 { transform: rotate(1deg); }
+.card-3 { transform: rotate(-0.5deg); }
+.card-4 { transform: rotate(0.5deg); }
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.feature-card h3 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-accent);
+}
+
+.feature-card p {
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+/* ================================
+   Quote Section
+   ================================ */
+.quote-section {
+    margin: var(--spacing-xl) auto;
+    max-width: 900px;
+}
+
+.sloppy-quote {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+    border-left: 6px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    transform: rotate(-0.5deg);
+    box-shadow: var(--shadow-md);
+}
+
+.sloppy-quote p {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: var(--spacing-sm);
+}
+
+.sloppy-quote em {
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.sloppy-quote footer {
+    text-align: right;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    opacity: 0.8;
+}
+
+/* ================================
+   Interactive Section
+   ================================ */
+.interactive-section {
+    margin: var(--spacing-xl) auto;
+    text-align: center;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    margin-bottom: var(--spacing-md);
+    font-weight: 800;
+}
+
+.interactive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: var(--spacing-sm);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.interactive-cell {
+    aspect-ratio: 1 / 1;
+    background: var(--cell-color, var(--color-primary));
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.interactive-cell::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.4);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.interactive-cell:hover {
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: var(--shadow-lg);
+    z-index: 10;
+}
+
+.interactive-cell:hover::before {
+    width: 300%;
+    height: 300%;
+}
+
+.interactive-cell:active {
+    transform: scale(0.95) rotate(-5deg);
+}
+
+.interactive-cell span {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================
+   Footer
+   ================================ */
+.site-footer {
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-lg) var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer-text {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    margin-bottom: var(--spacing-xs);
+}
+
+.footer-org {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    margin-bottom: var(--spacing-xs);
+    opacity: 0.8;
+}
+
+.footer-org strong {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+.footer-meta {
+    font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+    opacity: 0.6;
+    font-family: monospace;
+}
+
+/* ================================
+   Responsive Adjustments
+   ================================ */
+@media (max-width: 768px) {
+    .logo {
+        display: block;
+    }
+    
+    .hero-section {
+        min-height: 50vh;
+    }
+    
+    .feature-card {
+        transform: rotate(0deg) !important;
+    }
+    
+    .interactive-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+}
+
+/* ================================
+   Print Styles
+   ================================ */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .grain-overlay,
+    .floating-shapes {
+        display: none;
+    }
+}
+
+/* ================================
+   Prefers Reduced Motion
+   ================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ================================
+   Dark Mode Support
+   ================================ */
+@media (prefers-color-scheme: light) {
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+}
